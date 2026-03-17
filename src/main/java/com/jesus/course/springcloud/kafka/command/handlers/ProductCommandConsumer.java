@@ -3,6 +3,7 @@ package com.jesus.course.springcloud.kafka.command.handlers;
 import com.jesus.course.springcloud.kafka.command.models.Command;
 import com.jesus.course.springcloud.kafka.command.models.dto.ProductDto;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -10,12 +11,12 @@ import java.util.function.Consumer;
 
 @Configuration
 public class ProductCommandConsumer {
-    private static final Logger LOGGER = org.slf4j.LoggerFactory.getLogger(ProductCommandConsumer.class);
-
+    private static final Logger log = LoggerFactory.getLogger(ProductCommandConsumer.class);
     @Bean
     public Consumer<Command<ProductDto>> handlerCommands() {
-        return command -> {
-            LOGGER.info("Received command: type={}, body={}", command.type(), command.body());
+        return cmd -> {
+            log.info("Comando recibido y consumido con exito: type={}, body={}", cmd.type(), cmd.body());
+            System.out.println("Salida....");
         };
     }
 }
